@@ -2,21 +2,22 @@ import './extension.js';
 
 /**
  * A queue for executing promises sequentially.
+ * @template [T=unknown]
  */
 export class Queue {
 	/**
 	 * Create a new queue
-	 * @param {(result: any) => any} [result_callback] - Optional callback invoked with each promise result
+	 * @param {(result: T) => void} [result_callback] - Optional callback invoked with each promise result
 	 */
 	constructor(result_callback) {
-		/**@type {(() => Promise<any>)[]} */
+		/**@type {(() => Promise<T>)[]} */
 		this.promises = [];
 		this.resultCallback = result_callback;
-		/**@type {() => any} */
+		/**@type {() => void} */
 		this.endCallback;
-		/**@type {(exception: any) => any} */
+		/**@type {(exception: unknown) => void} */
 		this.exceptionCallback;
-		/**@type {(() => Promise<any>) | undefined} */
+		/**@type {(() => Promise<T>) | undefined} */
 		this.running;
 	}
 
@@ -58,8 +59,8 @@ export class Queue {
 
 	/**
 	 * Adds a promise to the queue.
-	 * @param {() => Promise<any>} promiser - A function that returns a promise
-	 * @returns {Queue} This queue instance for chaining
+	 * @param {() => Promise<T>} promiser - A function that returns a promise
+	 * @returns {Queue<T>} This queue instance for chaining
 	 */
 	add(promiser) {
 		this.promises.push(promiser);
@@ -69,8 +70,8 @@ export class Queue {
 
 	/**
 	 * Add multiple promises to the queue
-	 * @param {(() => Promise<any>)[]} promisers - An array of functions that return promises
-	 * @returns {Queue} This queue instance for chaining
+	 * @param {(() => Promise<T>)[]} promisers - An array of functions that return promises
+	 * @returns {Queue<T>} This queue instance for chaining
 	 */
 	addAll(promisers) {
 		this.promises.pushAll(promisers);
@@ -80,7 +81,7 @@ export class Queue {
 
 	/**
 	 * Clears all promises from the queue.
-	 * @returns {Queue} This queue instance for chaining
+	 * @returns {Queue<T>} This queue instance for chaining
 	 */
 	clear() {
 		this.promises = [];
@@ -89,8 +90,8 @@ export class Queue {
 
 	/**
 	 * Set a callback to be invoked when all promises have completed
-	 * @param {() => any} callback - The callback to invoke on completion
-	 * @returns {Queue} This queue instance for chaining
+	 * @param {() => void} callback - The callback to invoke on completion
+	 * @returns {Queue<T>} This queue instance for chaining
 	 */
 	then(callback) {
 		this.endCallback = callback;
@@ -99,8 +100,8 @@ export class Queue {
 
 	/**
 	 * Set a callback to be invoked when a promise rejects
-	 * @param {(exception: any) => any} callback - The callback to invoke on error
-	 * @returns {Queue} This queue instance for chaining
+	 * @param {(exception: unknown) => void} callback - The callback to invoke on error
+	 * @returns {Queue<T>} This queue instance for chaining
 	 */
 	catch(callback) {
 		this.exceptionCallback = callback;

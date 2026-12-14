@@ -1,19 +1,20 @@
 import './extension.js';
 /**
  * A queue for executing promises sequentially.
+ * @template [T=unknown]
  */
-export declare class Queue {
-    /**@type {(() => Promise<any>)[]} */
-    promises: (() => Promise<any>)[];
-    resultCallback: ((result: any) => any) | undefined;
-    running: (() => Promise<any>) | undefined;
-    endCallback: (() => any) | undefined;
-    exceptionCallback: ((exception: any) => any) | undefined;
+export declare class Queue<T = unknown> {
+    /**@type {(() => Promise<T>)[]} */
+    promises: (() => Promise<T>)[];
+    resultCallback: ((result: T) => void) | undefined;
+    running: (() => Promise<T>) | undefined;
+    endCallback: (() => void) | undefined;
+    exceptionCallback: ((exception: unknown) => void) | undefined;
     /**
      * Create a new queue
-     * @param {(result: any) => any} [result_callback] - Optional callback invoked with each promise result
+     * @param {(result: T) => void} [result_callback] - Optional callback invoked with each promise result
      */
-    constructor(result_callback?: (result: any) => any);
+    constructor(result_callback?: (result: T) => void);
     /**
      * Runs the next promise in the queue.
      * @returns {void}
@@ -21,31 +22,31 @@ export declare class Queue {
     run(): void;
     /**
      * Adds a promise to the queue.
-     * @param {() => Promise<any>} promiser - A function that returns a promise
-     * @returns {Queue} This queue instance for chaining
+     * @param {() => Promise<T>} promiser - A function that returns a promise
+     * @returns {Queue<T>} This queue instance for chaining
      */
-    add(promiser: () => Promise<any>): Queue;
+    add(promiser: () => Promise<T>): Queue<T>;
     /**
      * Add multiple promises to the queue
-     * @param {(() => Promise<any>)[]} promisers - An array of functions that return promises
-     * @returns {Queue} This queue instance for chaining
+     * @param {(() => Promise<T>)[]} promisers - An array of functions that return promises
+     * @returns {Queue<T>} This queue instance for chaining
      */
-    addAll(promisers: (() => Promise<any>)[]): Queue;
+    addAll(promisers: (() => Promise<T>)[]): Queue<T>;
     /**
      * Clears all promises from the queue.
-     * @returns {Queue} This queue instance for chaining
+     * @returns {Queue<T>} This queue instance for chaining
      */
-    clear(): Queue;
+    clear(): Queue<T>;
     /**
      * Set a callback to be invoked when all promises have completed
-     * @param {() => any} callback - The callback to invoke on completion
-     * @returns {Queue} This queue instance for chaining
+     * @param {() => void} callback - The callback to invoke on completion
+     * @returns {Queue<T>} This queue instance for chaining
      */
-    then(callback: () => any): Queue;
+    then(callback: () => void): Queue<T>;
     /**
      * Set a callback to be invoked when a promise rejects
-     * @param {(exception: any) => any} callback - The callback to invoke on error
-     * @returns {Queue} This queue instance for chaining
+     * @param {(exception: unknown) => void} callback - The callback to invoke on error
+     * @returns {Queue<T>} This queue instance for chaining
      */
-    catch(callback: (exception: any) => any): Queue;
+    catch(callback: (exception: unknown) => void): Queue<T>;
 }
