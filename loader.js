@@ -2,7 +2,7 @@ export class Loader {
 	/**
 	 * Create a Loader instance
 	 * @param {Document} [doc] - The document where scripts must be loaded (defaults to global document)
-	 * @param {{[key: string]: any}} [parameters] - Optional parameters to bind to the instance
+	 * @param {Record<string, unknown>} [parameters] - Optional parameters to bind to the instance
 	 */
 	constructor(doc, parameters) {
 		//DOMDocument: document where scripts must be loaded
