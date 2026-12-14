@@ -75,19 +75,22 @@ describe('extension', function() {
 						{one: 'un', two: 'deux'},
 						{one: 'un', two: 'deux'}
 					),
-					'Two object with same keys (in the same order) and values are equal');
+					'Two object with same keys (in the same order) and values are equal'
+				);
 				assert.ok(
 					!Object.equals(
 						{one: 'un', two: 'deux'},
 						{two: 'deux', one: 'un'}
 					),
-					'Two object with same keys (in a different order) and values are not equal');
+					'Two object with same keys (in a different order) and values are not equal'
+				);
 				assert.ok(
 					Object.equals(
 						{property: 'value', other_property: ['toto', 'titi']},
 						{property: 'value', other_property: ['toto', 'titi']}
 					),
-					'Object containing string and array is equal to an other object containing an equal string and an equal array');
+					'Object containing string and array is equal to an other object containing an equal string and an equal array'
+				);
 
 				const value = [1, 2, 'tutu'];
 				assert.ok(Object.equals({property: value}, {property: value}), 'Object containing an array is equal to an other object containing the same array');
@@ -228,7 +231,8 @@ describe('extension', function() {
 					Function.isFunction(
 						function() {
 							'function';
-						}),
+						}
+					),
 					'An anonymous function is a function'
 				);
 				assert.ok(!Function.isFunction(not_func), 'A string is not a function');
@@ -302,23 +306,28 @@ describe('extension', function() {
 				assert.strictEqual(
 					'Welcome ${name}. I am happy to see you, ${name}.'.replaceObject({name: 'Mat', other: 'Matthieu'}),
 					'Welcome Mat. I am happy to see you, Mat.',
-					'ReplaceObject can replace more than one blank with the same object properties');
+					'ReplaceObject can replace more than one blank with the same object properties'
+				);
 				assert.strictEqual(
 					'Cool ${what} : $, { or } or even {}.'.replaceObject({what: 'characters', test: 'test'}),
 					'Cool characters : $, { or } or even {}.',
-					'ReplaceObject works with any character');
+					'ReplaceObject works with any character'
+				);
 				assert.strictEqual(
 					'Welcome ${person.firstname} ${person.lastname} or ${surname}'.replaceObject({person: {firstname: 'John', lastname: 'Doe'}, surname: 'Jdo'}),
 					'Welcome John Doe or Jdo',
-					'ReplaceObject fill blanks with object path');
+					'ReplaceObject fill blanks with object path'
+				);
 				assert.strictEqual(
 					'Welcome ${person.firstname.reverse} ${person.lastname.reverse} or ${surname.reverse}'.replaceObject({person: {firstname: 'John', lastname: 'Doe'}, surname: 'Jdo'}),
 					'Welcome nhoJ eoD or odJ',
-					'ReplaceObject fill blanks with object path containing a method');
+					'ReplaceObject fill blanks with object path containing a method'
+				);
 				assert.strictEqual(
 					'Welcome ${person.firstname.reverse.reverse}'.replaceObject({person: {firstname: 'John'}}),
 					'Welcome John',
-					'ReplaceObject fill blanks with object path containing a chain of methods');
+					'ReplaceObject fill blanks with object path containing a chain of methods'
+				);
 				/*eslint-enable no-template-curly-in-string*/
 			});
 		});
@@ -581,23 +590,28 @@ describe('extension', function() {
 				assert.strictEqual(
 					new Date('2009-01-25T00:00:00').format('${day}.${month}.${year} ${hour}:${minute}:${second}:${millisecond}'),
 					'25.01.2009 00:00:00:000',
-					'Date "2009-01-25T00:00:00" formatted with formatter "${day}.${month}.${year} ${hour}:${minute}:${second}:${millisecond}" is "25.01.2009 00:00:00:000"');
+					'Date "2009-01-25T00:00:00" formatted with formatter "${day}.${month}.${year} ${hour}:${minute}:${second}:${millisecond}" is "25.01.2009 00:00:00:000"'
+				);
 				assert.strictEqual(
 					new Date('2009-12-17T03:24:12').format('${day}.${month}.${year} ${hour}:${minute}:${second}'),
 					'17.12.2009 03:24:12',
-					'Date "2009-12-17T03:24:12" formatted with formatter "${day}.${month}.${year} ${hour}:${minute}:${second}" is "17.12.2009 03:24:12"');
+					'Date "2009-12-17T03:24:12" formatted with formatter "${day}.${month}.${year} ${hour}:${minute}:${second}" is "17.12.2009 03:24:12"'
+				);
 				assert.strictEqual(
 					new Date('2042-06-01T22:20:52.420').format('${day}.${month}.${year} ${hour}:${minute}:${second}:${millisecond}'),
 					'01.06.2042 22:20:52:420',
-					'Date "2042-06-01T22:20:52.420" formatted with formatter "${day}.${month}.${year} ${hour}:${minute}:${second}:${millisecond}" is "01.06.2042 22:20:52:420"');
+					'Date "2042-06-01T22:20:52.420" formatted with formatter "${day}.${month}.${year} ${hour}:${minute}:${second}:${millisecond}" is "01.06.2042 22:20:52:420"'
+				);
 				assert.strictEqual(
 					new Date('2009-01-25T00:00:00').format('Date : ${month}.${day} (month, day)'),
 					'Date : 01.25 (month, day)',
-					'Date "2009-01-25T00:00:00" formatter with formatter "Date : ${month}.${day} (month, day)" is "Date : 01.25 (month, day)"');
+					'Date "2009-01-25T00:00:00" formatter with formatter "Date : ${month}.${day} (month, day)" is "Date : 01.25 (month, day)"'
+				);
 				assert.strictEqual(
 					new Date('2009-12-17T19:24:12').format('${hour}$${minute}seconds${second} // Day ${day} of month ${month} in year ${year}'),
 					'19$24seconds12 // Day 17 of month 12 in year 2009',
-					'Date "2009-12-17T19:24:12" formatted with formatter "${hour}$${minute}seconds${second} // Day ${day} of month ${month} in year ${year}" is "19$$24seconds12 // Day 17 of month 12 in year 2009"');
+					'Date "2009-12-17T19:24:12" formatted with formatter "${hour}$${minute}seconds${second} // Day ${day} of month ${month} in year ${year}" is "19$$24seconds12 // Day 17 of month 12 in year 2009"'
+				);
 				/*eslint-enable no-template-curly-in-string*/
 			});
 		});
@@ -631,13 +645,15 @@ describe('extension', function() {
 				assert.strictEqual(
 					Date.parseToFullDisplay('2014-01-25 10:42:30').getTime() - Date.parseToFullDisplayUTC('2014-01-25 10:42:30').getTime(),
 					local_date.getTimezoneOffset() * 60 * 1000,
-					'Difference between date "2014-01-25 10:42:30" parsed as UTC and the same date parsed as local time is equals to the local timezone offset');
+					'Difference between date "2014-01-25 10:42:30" parsed as UTC and the same date parsed as local time is equals to the local timezone offset'
+				);
 				//test with summer time
 				local_date = new Date(2014, 7, 25, 10, 42, 30);
 				assert.strictEqual(
 					Date.parseToFullDisplay('2014-07-25 10:42:30').getTime() - Date.parseToFullDisplayUTC('2014-07-25 10:42:30').getTime(),
 					local_date.getTimezoneOffset() * 60 * 1000,
-					'Difference between date "2014-07-25 10:42:30" parsed as UTC and the same date parsed as local time is equals to the local timezone offset');
+					'Difference between date "2014-07-25 10:42:30" parsed as UTC and the same date parsed as local time is equals to the local timezone offset'
+				);
 			});
 		});
 
