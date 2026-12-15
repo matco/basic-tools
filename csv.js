@@ -78,9 +78,17 @@ export class CSV {
 	/**
 	 * Parse a CSV string into a 2D array
 	 * @param {string} string - The CSV string to parse
+	 * @param {number} [limit] - Maximum number of rows, including the header (defaults to unlimited); zero returns no rows
 	 * @returns {string[][]} The parsed CSV data
+	 * @throws {RangeError} If limit is not a non-negative integer or Infinity
 	 */
-	static parse(string) {
+	static parse(string, limit = Infinity) {
+		if(limit !== Infinity && (!Number.isInteger(limit) || limit < 0)) {
+			throw new RangeError('CSV row limit must be a non-negative integer or Infinity');
+		}
+		if(limit === 0) {
+			return [];
+		}
 		const lines = [];
 		let columns = [];
 		let column = '';
@@ -117,6 +125,10 @@ export class CSV {
 					if(character === CSV.DELIMITER_LINE) {
 						//end current line
 						lines.push(columns);
+						//return if enough lines have been collected
+						if(lines.length >= limit) {
+							return lines;
+						}
 						columns = [];
 					}
 					continue;
@@ -134,6 +146,16 @@ export class CSV {
 			lines.push(columns);
 		}
 		return lines;
+	}
+
+	/**
+	 * Parse the first CSV row without reading the remaining rows
+	 * Quoted line delimiters remain part of the header cells.
+	 * @param {string} string - The CSV string to parse
+	 * @returns {string[]} The header cells, or an empty array if no row is present
+	 */
+	static parseHeader(string) {
+		return CSV.parse(string, 1)[0] ?? [];
 	}
 
 	/**

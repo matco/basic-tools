@@ -31,9 +31,18 @@ export declare class CSV {
     /**
      * Parse a CSV string into a 2D array
      * @param {string} string - The CSV string to parse
+     * @param {number} [limit] - Maximum number of rows, including the header (defaults to unlimited); zero returns no rows
      * @returns {string[][]} The parsed CSV data
+     * @throws {RangeError} If limit is not a non-negative integer or Infinity
      */
-    static parse(string: string): string[][];
+    static parse(string: string, limit?: number): string[][];
+    /**
+     * Parse the first CSV row without reading the remaining rows
+     * Quoted line delimiters remain part of the header cells.
+     * @param {string} string - The CSV string to parse
+     * @returns {string[]} The header cells, or an empty array if no row is present
+     */
+    static parseHeader(string: string): string[];
     /**
      * Parse a CSV string into an array of objects (dictionaries)
      * @param {string} string - The CSV string to parse
