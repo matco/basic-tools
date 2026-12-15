@@ -18,52 +18,52 @@ export declare class Loader {
      * Load a JavaScript file dynamically
      * @param {string} js - The URL of the JavaScript file to load
      * @param {string} type - The type attribute for the script element (e.g., "text/javascript" or "module")
-     * @returns {Promise<void>}
+     * @returns {Promise<HTMLScriptElement>} The added script, or the existing matching script
      */
-    loadJavascript(js: string, type: string): Promise<void>;
+    loadJavascript(js: string, type: string): Promise<HTMLScriptElement>;
     /**
      * Load a library (JavaScript file)
      * @param {string} library - The URL of the library to load
-     * @returns {Promise<void>}
+     * @returns {Promise<HTMLScriptElement>} The added or existing script
      */
-    loadLibrary(library: string): Promise<void>;
+    loadLibrary(library: string): Promise<HTMLScriptElement>;
     /**
      * Load a module (JavaScript module file)
      * @param {string} mod - The URL of the module to load
-     * @returns {Promise<void>}
+     * @returns {Promise<HTMLScriptElement>} The added or existing module script
      */
-    loadModule(mod: string): Promise<void>;
+    loadModule(mod: string): Promise<HTMLScriptElement>;
     /**
      * Load multiple libraries sequentially
      * @param {string[]} libraries - The URLs of the libraries to load
-     * @returns {Promise<void>}
+     * @returns {Promise<HTMLScriptElement[]>} The script elements in input order
      */
-    loadQueuedLibraries(libraries: string[]): Promise<void>;
+    loadQueuedLibraries(libraries: string[]): Promise<HTMLScriptElement[]>;
     /**
      * Load multiple libraries concurrently
      * @param {string[]} libraries - The URLs of the libraries to load
-     * @returns {Promise<void[]>} A promise resolved once all libraries are loaded
+     * @returns {Promise<HTMLScriptElement[]>} The script elements in input order once all libraries are loaded
      */
-    loadConcurrentLibraries(libraries: string[]): Promise<void[]>;
+    loadConcurrentLibraries(libraries: string[]): Promise<HTMLScriptElement[]>;
     /**
      * Load a CSS file dynamically
      * @param {string} css - The URL of the CSS file to load
-     * @returns {Promise<void>}
+     * @returns {Promise<HTMLLinkElement>} The added stylesheet link, or the existing matching link
      */
-    loadCSS(css: string): Promise<void>;
+    loadCSS(css: string): Promise<HTMLLinkElement>;
     /**
      * Load an HTML file dynamically
      * @param {string} html - The URL of the HTML file to load
      * @param {Node} container - The container to append the loaded HTML to
-     * @returns {Promise<void>}
+     * @returns {Promise<Element>} The first body element imported and appended to the container
      */
-    loadHTML(html: string, container: Node): Promise<void>;
+    loadHTML(html: string, container: Node): Promise<Element>;
     /**
      * Load an HTML template dynamically
-     * When loading a template, the template node is put in the "head" element.
+     * Import the first element from the loaded document's head into the container.
      * @param {string} html - The URL of the HTML template to load
      * @param {Node} container - The container to append the template to
-     * @returns {Promise<void>}
+     * @returns {Promise<Element>} The first head element imported and appended to the container
      */
-    loadHTMLTemplate(html: string, container: Node): Promise<void>;
+    loadHTMLTemplate(html: string, container: Node): Promise<Element>;
 }
