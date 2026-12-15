@@ -104,7 +104,14 @@ export class Driver {
 
 	async getShadow(selector, shadow_selector, options) {
 		const element = await this.get(selector, options);
-		return element.shadowRoot.querySelector(shadow_selector);
+		if(!element.shadowRoot) {
+			this.throwError(`No open shadow root for selector ${selector}`);
+		}
+		const match = element.shadowRoot.querySelector(shadow_selector);
+		if(!match) {
+			this.throwError(`No element match shadow selector ${shadow_selector} for selector ${selector}`);
+		}
+		return match;
 	}
 
 	async getByText(selector, text) {
@@ -122,7 +129,11 @@ export class Driver {
 			//fall back to the current element if its text content matches
 			return current.textContent === text ? current : undefined;
 		};
-		return find_in(element);
+		const match = find_in(element);
+		if(!match) {
+			this.throwError(`No element match text ${text} for selector ${selector}`);
+		}
+		return match;
 	}
 
 	async getTextContent(selector) {
