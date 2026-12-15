@@ -133,6 +133,29 @@ export class Driver {
 	}
 
 	/**
+	 * Wait until an element matches a selector in the driver's document
+	 * @param {string} selector - Selector of the element to wait for
+	 * @param {number} [timeout] - Maximum wait in milliseconds (default 5000); zero checks only once
+	 * @returns {Promise<Element>} The matching element, without checking visibility
+	 */
+	async waitFor(selector, timeout = 5000) {
+		const deadline = this.window.performance.now() + timeout;
+		while(true) {
+			const element = this.document.querySelector(selector);
+			if(element) {
+				return element;
+			}
+			const remaining = deadline - this.window.performance.now();
+			if(remaining <= 0) {
+				this.throwError(`Timed out waiting for selector ${selector}`);
+			}
+			//polling also detects selector state changes that do not mutate the DOM.
+			//eslint-disable-next-line no-await-in-loop -- Each poll must wait before querying again.
+			await this.wait(Math.min(25, remaining));
+		}
+	}
+
+	/**
 	 * Find an element and reject display:none elements unless hidden elements are allowed.
 	 * This check does not guarantee that the element is on screen or unobscured.
 	 * @param {string | HTMLElement} selector - CSS selector or existing HTML element

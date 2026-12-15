@@ -95,4 +95,80 @@ describe('Driver', function() {
 		});
 	});
 
+	describe('#waitFor', function() {
+		let container;
+		let driver;
+		let timer;
+
+		beforeEach(function() {
+			container = document.createElement('div');
+			document.body.appendChild(container);
+			driver = new Driver(window, container);
+		});
+
+		afterEach(function() {
+			window.clearTimeout(timer);
+			container.remove();
+		});
+
+		it('returns an existing element immediately, even when hidden', async function() {
+			const element = document.createElement('span');
+			element.hidden = true;
+			container.appendChild(element);
+			assert.strictEqual(await driver.waitFor('span', 0), element, 'Existing element is returned');
+		});
+
+		it('waits for an asynchronously inserted element', async function() {
+			const element = document.createElement('time');
+			const pending = driver.waitFor('time');
+			timer = window.setTimeout(() => container.appendChild(element), 50);
+			assert.strictEqual(await pending, element, 'Delayed element is returned');
+		});
+
+		it('waits for an element to match the requested state', async function() {
+			const element = document.createElement('button');
+			element.disabled = true;
+			container.appendChild(element);
+			const pending = driver.waitFor('button:not(:disabled)');
+			timer = window.setTimeout(() => {
+				element.disabled = false;
+			}, 50);
+			assert.strictEqual(await pending, element, 'Updated element is returned');
+		});
+
+		it('rejects when the selector does not match before the timeout', async function() {
+			let error;
+			try {
+				await driver.waitFor('.missing', 50);
+			}
+			catch(reason) {
+				error = reason;
+			}
+			assert.strictEqual(error?.message, 'Timed out waiting for selector .missing', 'Timeout identifies the missing selector');
+		});
+
+		it('only searches within the configured root', async function() {
+			const scoped_driver = new Driver(window, document.createElement('div'));
+			container.appendChild(document.createElement('span'));
+			let error;
+			try {
+				await scoped_driver.waitFor('span', 0);
+			}
+			catch(reason) {
+				error = reason;
+			}
+			assert.strictEqual(error?.message, 'Timed out waiting for selector span', 'Elements outside the root are ignored');
+		});
+
+		it('rejects invalid selectors', async function() {
+			let error;
+			try {
+				await driver.waitFor('[');
+			}
+			catch(reason) {
+				error = reason;
+			}
+			assert.strictEqual(error?.name, 'SyntaxError', 'Invalid selector errors are preserved');
+		});
+	});
 });
