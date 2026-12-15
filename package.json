@@ -14,8 +14,7 @@
 	"files": [
 		"*.js",
 		"*.d.ts",
-		"!eslint.config.js",
-		"!driver.js"
+		"!eslint.config.js"
 	],
 	"types": "./extension.d.ts",
 	"exports": {
@@ -34,6 +33,10 @@
 		"./dom_extension.js": {
 			"types": "./dom_extension.d.ts",
 			"import": "./dom_extension.js"
+		},
+		"./driver.js": {
+			"types": "./driver.d.ts",
+			"import": "./driver.js"
 		},
 		"./extension.js": {
 			"types": "./extension.d.ts",

@@ -13,6 +13,7 @@
 		"bus.js",
 		"csv.js",
 		"db_connector.js",
+		"driver.js",
 		"hash.js",
 		"loader.js",
 		"lzw.js",
